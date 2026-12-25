@@ -1,99 +1,235 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Pipeline lab · Engineer 004</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/static/style.css">
-  <script defer src="/static/vendor/chart.umd.min.js"></script>
-  <script type="module" src="/static/app.mjs"></script>
-</head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Pipeline lab · Single Grain / Engineer 004</title>
+<link rel="stylesheet" href="/static/style.css">
+<script type="module" src="/static/app.mjs"></script>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="iLayers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol><symbol id="iActivity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol><symbol id="iListFilter" viewBox="0 0 24 24"><path d="M2 5h20"/><path d="M6 12h12"/><path d="M9 19h6"/></symbol><symbol id="iBookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="iCirclePlay" viewBox="0 0 24 24"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"/><circle cx="12" cy="12" r="10"/></symbol><symbol id="iCircleCheck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="iCircleAlert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol><symbol id="iCirclePause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="10" x2="10" y1="15" y2="9"/><line x1="14" x2="14" y1="15" y2="9"/></symbol><symbol id="iPause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol><symbol id="iPlay" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol><symbol id="iTimer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></symbol><symbol id="iRotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="iPower" viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></symbol><symbol id="iZap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol><symbol id="iGauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol><symbol id="iArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="iArrowLeft" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="iChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="iChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="iSlidersHorizontal" viewBox="0 0 24 24"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol><symbol id="iArchive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol><symbol id="iDatabase" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol><symbol id="iDatabaseZap" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 15 21.84"/><path d="M21 5V8"/><path d="M21 12L18 17H22L19 22"/><path d="M3 12A9 3 0 0 0 14.59 14.87"/></symbol><symbol id="iChartNoAxesCombined" viewBox="0 0 24 24"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></symbol><symbol id="iPanelsTopLeft" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></symbol><symbol id="iFunnel" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></symbol><symbol id="iWaves" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol><symbol id="iCodeXml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol><symbol id="iInfo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="iX" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="iClock3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></symbol><symbol id="iCloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol><symbol id="iSearch" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol id="iFlag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></symbol><symbol id="iListOrdered" viewBox="0 0 24 24"><path d="M11 5h10"/><path d="M11 12h10"/><path d="M11 19h10"/><path d="M4 4h1v5"/><path d="M4 9h2"/><path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/></symbol><symbol id="iListRestart" viewBox="0 0 24 24"><path d="M21 5H3"/><path d="M7 12H3"/><path d="M7 19H3"/><path d="M12 18a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L11 14"/><path d="M11 10v4h4"/></symbol><symbol id="iFileJson" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1"/><path d="M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"/></symbol><symbol id="iCheck" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="iCircleX" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol><symbol id="iTriangleAlert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="iHardDrive" viewBox="0 0 24 24"><path d="M10 16h.01"/><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M21.946 12.013H2.054"/><path d="M6 16h.01"/></symbol><symbol id="iArrowDownToLine" viewBox="0 0 24 24"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></symbol><symbol id="iScanLine" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol><symbol id="iSquareStack" viewBox="0 0 24 24"><path d="M4 10c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2"/><path d="M10 16c-1.1 0-2-.9-2-2v-4c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2"/><rect width="8" height="8" x="14" y="14" rx="2"/></symbol><symbol id="iArrowDownUp" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></symbol><symbol id="iRoute" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol><symbol id="iRouter" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6.01 18H6"/><path d="M10.01 18H10"/><path d="M15 10v4"/><path d="M17.84 7.17a4 4 0 0 0-5.66 0"/><path d="M20.66 4.34a8 8 0 0 0-11.31 0"/></symbol><symbol id="iMousePointerClick" viewBox="0 0 24 24"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/></symbol><symbol id="iHistory" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol><symbol id="iClipboardCheck" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol><symbol id="iCircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol id="iUnplug" viewBox="0 0 24 24"><path d="m19 5 3-3"/><path d="m2 22 3-3"/><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z"/></symbol><symbol id="iShieldCheck" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol></svg>
 <aside>
-  <div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#c4f477"/><path d="M7 20h5l4-11 5 18 4-11h4" fill="none" stroke="#19251d" stroke-width="2.8" stroke-linejoin="round"/></svg> Pipeline lab</div>
-  <p class="eyebrow">Engineer 004</p>
-  <nav aria-label="Workspace">
-    <a href="#simulator" id="simLink"><span data-icon="stream"></span>Simulator</a>
-    <a href="#events" id="eventLink"><span data-icon="list"></span>Event inspector</a>
-    <button id="assumptions"><span data-icon="info"></span>Model notes</button>
-  </nav>
-  <section class="sampleNote">
-    <p class="eyebrow">Observed sample</p>
-    <strong id="summary">Loading…</strong>
-    <p id="summaryDetail"></p>
-    <a href="#events">Inspect events ↗</a>
-  </section>
+ <div class="brand"><i data-i="Layers"></i>Pipeline lab</div>
+ <div class="project"><b>Single Grain</b><small>Engineer 004</small></div>
+ <nav aria-label="Workspace">
+  <div class="eyebrow">Workspace</div>
+  <button id="simNav" aria-current="page"><i data-i="Activity"></i>Simulator</button>
+  <button id="evNav"><i data-i="ListFilter"></i><span class="desktop">Event inspector</span><span class="mobile">Inspector</span></button>
+ </nav>
+ <div class="resources">
+  <button id="guide"><i data-i="CirclePlay"></i><span class="desktop">90s walkthrough</span><span class="mobile">90s tour</span></button>
+  <button id="notes"><i data-i="BookOpen"></i><span class="desktop">Model notes</span><span class="mobile">Notes</span></button>
+  <div class="row"><i data-i="ShieldCheck"></i>Local preview</div>
+ </div>
 </aside>
 <main>
-  <section id="simulator">
-    <header>
-      <div><p class="eyebrow">Real-time analytics / Simulation</p><h1>Pipeline simulator</h1></div>
-      <div class="actions">
-        <output id="clock" aria-label="Simulated time">00:00:00</output>
-        <select id="speed" aria-label="Simulation speed"><option value="1">1× speed</option><option value="10">10× speed</option><option value="60">60× speed</option></select>
-        <button id="pause">Pause</button><button id="reset" title="Reset the simulation" aria-label="Reset the simulation" data-icon="reset"></button>
-      </div>
-    </header>
-    <div class="panel">
-      <div class="controls">
-        <div class="traffic">
-          <label for="load">Traffic <output id="multiple" for="load">1×</output></label>
-          <input id="load" type="range" min="1" max="10" step="1" value="1">
-          <span id="rate"></span>
-        </div>
-        <button id="failure">Stop database</button>
-        <button id="drill" title="Reset and advance through five minutes of downtime at 10× traffic">Run 5 min outage</button>
-      </div>
-      <div class="canvas">
-        <div class="status"><strong id="status" role="status"></strong><span id="recovery"></span></div>
-        <div id="flow" aria-label="Select a pipeline stage for details"></div>
-        <div id="archive"><span data-icon="archive"></span>S3 archive <span>· Independent reader</span></div>
-      </div>
-      <div class="explanation"><strong id="stageTitle"></strong><span id="stageText"></span></div>
-    </div>
-    <div class="heading"><h2>Estimated metrics</h2><span>Simulated · No AWS connection</span></div>
-    <section id="metrics" class="panel" aria-label="Estimated metrics">
-      <article><h3>Write throughput</h3><strong id="throughput"></strong> <small>events/s</small><div class="chart"><canvas id="writes" aria-label="Recent write rates" role="img"></canvas></div><p>Assumed limit 8,000/s</p></article>
-      <article><h3>Queue depth</h3><strong id="queue"></strong> <small>events</small><div class="chart"><canvas id="backlog" aria-label="Recent queue size" role="img"></canvas></div><p>Waiting for PostgreSQL</p></article>
-      <article><h3>New event latency</h3><strong id="latency"></strong><div class="chart"><canvas id="lag" aria-label="Estimated delay for a new event" role="img"></canvas></div><p>Dashboard target &lt; 5 s</p></article>
-      <article><h3>Monthly AWS cost</h3><strong id="cost"></strong><div class="budget"><progress id="spend" max="50000" aria-label="Budget used"></progress></div><p>Of $50k · 15 min burst/day</p></article>
-    </section>
-    <div class="totals"><span id="ledger"></span><button class="plain" id="notes">How the model works ↗</button></div>
+<section id="sim" aria-labelledby="simTitle">
+<header class="between">
+ <h1 id="simTitle" tabindex="-1">Pipeline simulator</h1>
+ <div class="row tools">
+  <div class="row timer"><i data-i="Timer"></i><span id="time" aria-label="Elapsed simulation time">00:00:00</span></div>
+  <select id="speed" aria-label="Playback speed"><option value="1">1× speed</option><option value="5">5× speed</option><option value="10">10× speed</option><option value="60">60× speed</option></select>
+  <button class="outline" id="pause"></button>
+  <button class="square" id="reset" title="Reset simulation" aria-label="Reset simulation"><i data-i="RotateCcw"></i></button>
+ </div>
+</header>
+<div class="controls between">
+ <div class="row traffic"><span id="trafficIcon"><i data-i="SlidersHorizontal"></i></span><label for="load">Traffic</label><output id="loadLabel" for="load">1×</output><input id="load" type="range" min="1" max="10" value="1"><span id="rate"></span></div>
+ <div class="row actions"><button id="power"></button><button class="primary" id="drill" title="Start a new 10× run with five minutes of downtime"><i data-i="Zap"></i>Run 5 min outage</button></div>
+</div>
+<section id="flow" aria-label="Simulated event pipeline">
+ <div class="between maphead"><div class="row" id="phase" role="status"></div><span id="status"></span></div>
+ <div id="graph"></div>
+ <div class="caption" aria-live="polite"><b class="row" id="detailTitle"></b><span id="desc"></span></div>
+</section>
+<section class="metrics">
+ <div class="between"><h2>Estimated performance</h2><div class="row small muted"><i data-i="Info"></i>Simulation only · No AWS connection</div></div>
+ <div class="numbers">
+  <article><h3 class="row"><i data-i="Gauge"></i>Write throughput</h3><strong id="writes"></strong><div class="viz"><div class="track" id="usage"><i></i></div></div><small id="util"></small></article>
+  <article><h3 class="row"><i data-i="SquareStack"></i>Queue depth</h3><strong id="queue"></strong><div class="viz" id="trend"></div><small id="waiting"></small></article>
+  <article><h3 class="row"><i data-i="Clock3"></i>New event latency</h3><strong id="latency"></strong><div class="viz"><div class="track" id="delay"><i></i></div></div><small id="target"></small></article>
+  <article><h3 class="row"><i data-i="Cloud"></i>Monthly AWS cost</h3><strong id="cost"></strong><div class="viz"><div class="track" id="spend"><i></i></div></div><small id="budget"></small></article>
+ </div>
+</section>
+<footer class="between ledger"><div class="row"><i data-i="ClipboardCheck"></i><span id="ledger"></span></div><span class="small">50M events/day at 1×</span></footer>
+</section>
+<section id="events" hidden aria-labelledby="evTitle">
+ <header class="between"><h1 id="evTitle" tabindex="-1">Event inspector</h1><div class="row tools"><button id="prev" class="square outline" aria-label="Previous line" title="Previous line"><i data-i="ArrowLeft"></i></button><button id="next" class="outline">Next<span class="desktop">line</span><i data-i="ArrowRight"></i></button><button id="replay" class="primary"></button></div></header>
+ <div class="summary row"><span class="label"><i data-i="FileJson"></i>Synthetic sample</span><b class="observed" id="observed">Loading sample…</b><span id="rules"></span><p>Flags identify lines for review. They don’t measure event loss.</p></div>
+ <div class="split" id="split">
+  <div id="list">
+   <div class="filters">
+    <label class="search"><i data-i="Search"></i><input id="search" type="search" placeholder="Search ID, event type or rule" aria-label="Search ID, event type or rule"></label>
+    <div class="between"><label class="check row"><input id="flag" type="checkbox">Flagged only</label><small id="count" role="status"></small></div>
+   </div>
+   <div id="rows" aria-label="Sample lines"></div>
+   <div id="empty" hidden><i data-i="Search"></i><p id="emptyText">No lines match these filters.</p><button class="outline" id="clear">Clear filters</button></div>
+  </div>
+  <section id="detail" aria-label="Selected line">
+   <button id="back"><i data-i="ArrowLeft"></i>All results</button>
+   <div class="between"><span id="line" class="eyebrow" aria-live="polite"></span><span id="tag"></span></div>
+   <h2 id="eventTitle" tabindex="-1"></h2>
+   <h3 class="row"><i data-i="ScanLine"></i>Observed findings</h3>
+   <div id="findings"></div>
+   <div class="proposal"><h3 class="row"><i data-i="Route"></i>Proposed handling</h3><b class="label" id="route"></b><div id="handling"></div></div>
+   <details open><summary><i data-i="FileJson"></i>Input fields · contacts masked<i data-i="ChevronDown"></i></summary><pre id="payload"></pre></details>
   </section>
-  <section id="events" hidden>
-    <header>
-      <div><p class="eyebrow">Synthetic sample / Observed</p><h1>Event inspector</h1></div>
-      <div class="actions"><button id="replay" disabled>Replay sample</button><button id="next" disabled>Next line →</button></div>
-    </header>
-    <p id="sampleInfo" role="status">Loading the pinned sample…</p>
-    <div id="inspector" hidden>
-      <section class="panel eventList">
-        <div class="filters"><input type="search" id="search" placeholder="Search ID, type or rule" aria-label="Search sample events"><label><input id="flagged" type="checkbox"> Flagged only</label></div>
-        <div id="rows" aria-label="Sample lines"></div>
-      </section>
-      <section class="panel detail">
-        <p class="eyebrow" id="line"></p>
-        <h2 id="eventTitle"></h2>
-        <div id="route"></div>
-        <section id="findings"></section>
-        <details open><summary>Input fields · contacts masked</summary><pre id="payload"></pre></details>
-      </section>
-    </div>
-    <p id="digest"></p>
-  </section>
+ </div>
+</section>
 </main>
-<dialog id="dialog" aria-labelledby="modelTitle">
-  <form method="dialog"><button aria-label="Close notes">Close</button></form>
-  <h2 id="modelTitle">Model notes</h2>
-  <p>The pipeline animates a capacity estimate. The inspector separately runs the Python analyzer on the pinned synthetic sample. Animated dots represent traffic, not individual records.</p>
-  <h3>Traffic and recovery</h3>
-  <p>50 million events/day averages 579/s. We assume balanced traffic, 1,000 bytes per record, 16 shards, a writer capable of 8,000/s and no expiry during the drill. The stream accepts arrivals throughout a database outage. The archive reader runs independently.</p>
-  <p>Run 5 min outage starts a fresh 10× scenario and advances 300 seconds with writes stopped. Restore the database to drain the queue. Recovery time equals queued records divided by spare write capacity. Use 60× speed to watch recovery in seconds.</p>
-  <h3>Latency and charts</h3>
-  <p>For a new event, allow 4 seconds across the full path plus the queue ahead divided by 8,000/s. Delay is unknown during downtime. This model cannot measure percentiles, loss or retries. Charts show up to 45 ticks. The preset uses 10-second ticks during the outage, then selects 60× speed for recovery. Write rates average over each tick.</p>
-  <h3>Monthly estimate</h3>
-  <p>One daily 15-minute burst at the selected traffic level. Only stream write charges change at $0.014 per million writes. Add $3,077.92 for fixed resources and $3,000 in allowances, then 30% contingency. Legacy costs are excluded. See docs/CAPACITY.md for assumptions and pricing.</p>
-</dialog>
+<dialog id="modal" aria-labelledby="modalTitle">
+ <div class="between"><h2 id="modalTitle"></h2><button class="square" aria-label="Close" id="close"><i data-i="X"></i></button></div>
+ <div id="tourText">
+  <p>Follow the simulated outage on the map, then switch to the inspector for evidence from the synthetic sample.</p>
+  <h3>1 · Follow the stream · 20 seconds</h3><p>Raise traffic to 10×. Select Kinesis to see where accepted events wait.</p>
+  <h3>2 · Interrupt writes · 30 seconds</h3><p>Run the 5 min outage. It starts a fresh 10× run and pauses at 1,736,111 queued events. The archive still receives events.</p>
+  <h3>3 · Restore the database · 20 seconds</h3><p>At 60× speed, watch the queue drain in about 14 seconds. Check the totals at the bottom.</p>
+  <h3>4 · Inspect a retry · 20 seconds</h3><p>Open the event inspector, select line 5 and compare it with line 2. Replay the sample to see the same event ID appear twice.</p>
+  <button id="startTour" class="primary">Open simulator<i data-i="ArrowRight"></i></button>
+ </div>
+ <div id="modelText" hidden>
+  <h3>What this model assumes</h3><p>The diagram shows aggregate traffic. The baseline is 50 million events per day, evenly spread over 16 shards at 1,000 bytes per event. PostgreSQL can write 8,000 events per second. The queue never expires in this exercise.</p>
+  <h3>Reading the estimates</h3><p>Rates average over each simulation step. Recovery time divides the queue by spare write capacity. New event latency adds four seconds to the queue divided by 8,000. The marker on the 0–10 second scale shows the five-second target. The queue chart shows up to 60 steps, scaled to its peak.</p>
+  <h3>Monthly AWS estimate</h3><p>One 15-minute burst per day at the selected traffic level. Stream writes cost $0.014 per million. The estimate adds $3,077.92 in fixed costs, $3,000 in allowances and 30% contingency. Legacy costs are excluded.</p>
+  <h3>Independent evidence</h3><p>The inspector replays a masked copy of the synthetic sample. A rule can reference several lines. The sample cannot establish production latency or loss.</p><small>Sample SHA-256</small><br><code id="digest"></code>
+ </div>
+<!-- ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
 </body>
 </html>
