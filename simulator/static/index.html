@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pipeline lab · Engineer 004</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/vendor/chart.umd.min.js"></script>
+  <script type="module" src="/static/app.mjs"></script>
+</head>
+<body>
+<aside>
+  <div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#c4f477"/><path d="M7 20h5l4-11 5 18 4-11h4" fill="none" stroke="#19251d" stroke-width="2.8" stroke-linejoin="round"/></svg> Pipeline lab</div>
+  <p class="eyebrow">Engineer 004</p>
+  <nav aria-label="Workspace">
+    <a href="#simulator" id="simLink"><span data-icon="stream"></span>Simulator</a>
+    <a href="#events" id="eventLink"><span data-icon="list"></span>Event inspector</a>
+    <button id="assumptions"><span data-icon="info"></span>Model notes</button>
+  </nav>
+  <section class="sampleNote">
+    <p class="eyebrow">Observed sample</p>
+    <strong id="summary">Loading…</strong>
+    <p id="summaryDetail"></p>
+    <a href="#events">Inspect events ↗</a>
+  </section>
+</aside>
+<main>
+  <section id="simulator">
+    <header>
+      <div><p class="eyebrow">Real-time analytics / Simulation</p><h1>Pipeline simulator</h1></div>
+      <div class="actions">
+        <output id="clock" aria-label="Simulated time">00:00:00</output>
+        <select id="speed" aria-label="Simulation speed"><option value="1">1× speed</option><option value="10">10× speed</option><option value="60">60× speed</option></select>
+        <button id="pause">Pause</button><button id="reset" title="Reset the simulation" aria-label="Reset the simulation" data-icon="reset"></button>
+      </div>
+    </header>
+    <div class="panel">
+      <div class="controls">
+        <div class="traffic">
+          <label for="load">Traffic <output id="multiple" for="load">1×</output></label>
+          <input id="load" type="range" min="1" max="10" step="1" value="1">
+          <span id="rate"></span>
+        </div>
+        <button id="failure">Stop database</button>
+        <button id="drill" title="Reset and advance through five minutes of downtime at 10× traffic">Run 5 min outage</button>
+      </div>
+      <div class="canvas">
+        <div class="status"><strong id="status" role="status"></strong><span id="recovery"></span></div>
+        <div id="flow" aria-label="Select a pipeline stage for details"></div>
+        <div id="archive"><span data-icon="archive"></span>S3 archive <span>· Independent reader</span></div>
+      </div>
+      <div class="explanation"><strong id="stageTitle"></strong><span id="stageText"></span></div>
+    </div>
+    <div class="heading"><h2>Estimated metrics</h2><span>Simulated · No AWS connection</span></div>
+    <section id="metrics" class="panel" aria-label="Estimated metrics">
+      <article><h3>Write throughput</h3><strong id="throughput"></strong> <small>events/s</small><div class="chart"><canvas id="writes" aria-label="Recent write rates" role="img"></canvas></div><p>Assumed limit 8,000/s</p></article>
+      <article><h3>Queue depth</h3><strong id="queue"></strong> <small>events</small><div class="chart"><canvas id="backlog" aria-label="Recent queue size" role="img"></canvas></div><p>Waiting for PostgreSQL</p></article>
+      <article><h3>New event latency</h3><strong id="latency"></strong><div class="chart"><canvas id="lag" aria-label="Estimated delay for a new event" role="img"></canvas></div><p>Dashboard target &lt; 5 s</p></article>
+      <article><h3>Monthly AWS cost</h3><strong id="cost"></strong><div class="budget"><progress id="spend" max="50000" aria-label="Budget used"></progress></div><p>Of $50k · 15 min burst/day</p></article>
+    </section>
+    <div class="totals"><span id="ledger"></span><button class="plain" id="notes">How the model works ↗</button></div>
+  </section>
+  <section id="events" hidden>
+    <header>
+      <div><p class="eyebrow">Synthetic sample / Observed</p><h1>Event inspector</h1></div>
+      <div class="actions"><button id="replay" disabled>Replay sample</button><button id="next" disabled>Next line →</button></div>
+    </header>
+    <p id="sampleInfo" role="status">Loading the pinned sample…</p>
+    <div id="inspector" hidden>
+      <section class="panel eventList">
+        <div class="filters"><input type="search" id="search" placeholder="Search ID, type or rule" aria-label="Search sample events"><label><input id="flagged" type="checkbox"> Flagged only</label></div>
+        <div id="rows" aria-label="Sample lines"></div>
+      </section>
+      <section class="panel detail">
+        <p class="eyebrow" id="line"></p>
+        <h2 id="eventTitle"></h2>
+        <div id="route"></div>
+        <section id="findings"></section>
+        <details open><summary>Input fields · contacts masked</summary><pre id="payload"></pre></details>
+      </section>
+    </div>
+    <p id="digest"></p>
+  </section>
+</main>
+<dialog id="dialog" aria-labelledby="modelTitle">
+  <form method="dialog"><button aria-label="Close notes">Close</button></form>
+  <h2 id="modelTitle">Model notes</h2>
+  <p>The pipeline animates a capacity estimate. The inspector separately runs the Python analyzer on the pinned synthetic sample. Animated dots represent traffic, not individual records.</p>
+  <h3>Traffic and recovery</h3>
+  <p>50 million events/day averages 579/s. We assume balanced traffic, 1,000 bytes per record, 16 shards, a writer capable of 8,000/s and no expiry during the drill. The stream accepts arrivals throughout a database outage. The archive reader runs independently.</p>
+  <p>Run 5 min outage starts a fresh 10× scenario and advances 300 seconds with writes stopped. Restore the database to drain the queue. Recovery time equals queued records divided by spare write capacity. Use 60× speed to watch recovery in seconds.</p>
+  <h3>Latency and charts</h3>
+  <p>For a new event, allow 4 seconds across the full path plus the queue ahead divided by 8,000/s. Delay is unknown during downtime. This model cannot measure percentiles, loss or retries. Charts show up to 45 ticks. The preset uses 10-second ticks during the outage, then selects 60× speed for recovery. Write rates average over each tick.</p>
+  <h3>Monthly estimate</h3>
+  <p>One daily 15-minute burst at the selected traffic level. Only stream write charges change at $0.014 per million writes. Add $3,077.92 for fixed resources and $3,000 in allowances, then 30% contingency. Legacy costs are excluded. See docs/CAPACITY.md for assumptions and pricing.</p>
+</dialog>
+</body>
+</html>

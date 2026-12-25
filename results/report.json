@@ -1,0 +1,191 @@
+{
+  "sha256": "1aeb24b415009e89fcf8acb5a178410faf216dc17b16920d9849ecc8bbb24235",
+  "lines": 25,
+  "flagged_lines": 15,
+  "counts": {
+    "late": 1,
+    "repeat": 1,
+    "negative_lag": 3,
+    "contact_fields": 1,
+    "legacy_shape": 1,
+    "missing_or_bad_receipt": 1,
+    "no_tenant": 1,
+    "privacy_control": 1,
+    "client_count": 1,
+    "malformed": 1,
+    "rapid_views": 1
+  },
+  "findings": [
+    {
+      "rule": "late",
+      "lines": [
+        5
+      ],
+      "ids": [
+        "evt-0002"
+      ],
+      "evidence": {
+        "seconds": 7.56
+      }
+    },
+    {
+      "rule": "repeat",
+      "lines": [
+        2,
+        5
+      ],
+      "ids": [
+        "evt-0002",
+        "evt-0002"
+      ],
+      "evidence": {
+        "receipts": [
+          "2026-06-15T14:02:20.014Z",
+          "2026-06-15T14:02:27.442Z"
+        ]
+      }
+    },
+    {
+      "rule": "negative_lag",
+      "lines": [
+        6
+      ],
+      "ids": [
+        "evt-0005"
+      ],
+      "evidence": {
+        "seconds": -47.19
+      }
+    },
+    {
+      "rule": "negative_lag",
+      "lines": [
+        7
+      ],
+      "ids": [
+        "evt-0006"
+      ],
+      "evidence": {
+        "seconds": -3900.0
+      }
+    },
+    {
+      "rule": "contact_fields",
+      "lines": [
+        8
+      ],
+      "ids": [
+        "evt-0007"
+      ],
+      "evidence": {
+        "keys": [
+          "contact_email",
+          "phone"
+        ]
+      }
+    },
+    {
+      "rule": "legacy_shape",
+      "lines": [
+        10
+      ],
+      "ids": [
+        "evt-0009"
+      ],
+      "evidence": {
+        "aliases": [
+          "page_path",
+          "ref"
+        ],
+        "timestamp_alias": true
+      }
+    },
+    {
+      "rule": "missing_or_bad_receipt",
+      "lines": [
+        10
+      ],
+      "ids": [
+        "evt-0009"
+      ],
+      "evidence": {}
+    },
+    {
+      "rule": "no_tenant",
+      "lines": [
+        12
+      ],
+      "ids": [
+        "evt-0011"
+      ],
+      "evidence": {}
+    },
+    {
+      "rule": "negative_lag",
+      "lines": [
+        17
+      ],
+      "ids": [
+        "evt-0016"
+      ],
+      "evidence": {
+        "seconds": -31535999.788
+      }
+    },
+    {
+      "rule": "privacy_control",
+      "lines": [
+        18
+      ],
+      "ids": [
+        "evt-0017"
+      ],
+      "evidence": {
+        "deletion": true
+      }
+    },
+    {
+      "rule": "client_count",
+      "lines": [
+        20
+      ],
+      "ids": [
+        "evt-0019"
+      ],
+      "evidence": {
+        "claimed": 3
+      }
+    },
+    {
+      "rule": "malformed",
+      "lines": [
+        21
+      ],
+      "ids": [
+        null
+      ],
+      "evidence": {
+        "untrusted_hint": "evt-0020"
+      }
+    },
+    {
+      "rule": "rapid_views",
+      "lines": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "ids": [
+        "evt-0012",
+        "evt-0013",
+        "evt-0014",
+        "evt-0015"
+      ],
+      "evidence": {
+        "span_ms": 50.0,
+        "distinct_paths": 4
+      }
+    }
+  ]
+}
