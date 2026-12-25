@@ -9,3 +9,7 @@ This exercise produces a review packet. It requires no public endpoint or AWS pr
 5. Open the final package as a reviewer. Check all references without relying on private paths. Keep internal planning notes out of the written answer. Boon approves the final upload.
 
 Before submission, replace a failed candidate with the last verified copy. An external upload has no assumed rollback. No submission has been made.
+
+## Vercel entry point
+
+Keep the project root at `./` and use the FastAPI preset with default build and output settings. Root `main.py` exposes `simulator.app:app`. Without the sibling checkout, the first sample request fetches the pinned public fixture over HTTPS and verifies the digest before caching it per process. Check `/`, `/static/app.mjs` and `/api/sample` after deployment.

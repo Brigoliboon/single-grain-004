@@ -31,3 +31,4 @@ A checked item records work with supporting evidence. Proposed services remain u
 - 2026-12-25 · Local analyzer and report created. Saved test log records ten passing tests.
 - 2026-12-26 · Added project documentation and review gates. No infrastructure provisioned.
 - 2026-12-26 · Revised the architecture and cost estimate. Performance targets remain unmeasured. No release or application submission.
+- 2026-12-26 · Added the Vercel entry point and verified sample loading without a sibling checkout (FR-9). All 17 local tests passed. Hosted verification remains pending.
