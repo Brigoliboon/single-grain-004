@@ -4,7 +4,8 @@ from unittest.mock import patch
 
 import httpx
 
-from simulator.app import SAMPLE, app, inspect_sample, masked
+from main import app
+from simulator.app import SAMPLE, SAMPLE_URL, inspect_sample, load_sample, masked
 
 
 class Inspector(unittest.IsolatedAsyncioTestCase):
@@ -25,6 +26,20 @@ class Inspector(unittest.IsolatedAsyncioTestCase):
         for key in ("contact_email", "phone"):
             self.assertNotIn(props[key], response.text)
         self.assertEqual(masked([{"email":"private"}]), [{"email":"[masked]"}])
+
+    async def test_no_sibling_checkout(self):
+        raw = SAMPLE.read_bytes()
+        load_sample.cache_clear()
+        self.addCleanup(load_sample.cache_clear)
+        with patch("simulator.app.SAMPLE") as missing, patch("simulator.app.urlopen") as fetch:
+            missing.read_bytes.side_effect = FileNotFoundError
+            stream = fetch.return_value.__enter__.return_value
+            stream.read.side_effect = [b"changed", raw]
+            self.assertEqual((await self.get("/api/sample")).status_code, 503)
+            self.assertEqual((await self.get("/api/sample")).json()["lines"], 25)
+            self.assertEqual((await self.get("/api/sample")).status_code, 200)
+            fetch.assert_called_with(SAMPLE_URL, timeout=10)
+            self.assertEqual(fetch.call_count, 2)
 
     async def test_fail_closed(self):
         with self.assertRaises(ValueError):

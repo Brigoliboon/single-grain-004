@@ -3,6 +3,7 @@ import hashlib
 import json
 from functools import lru_cache
 from pathlib import Path
+from urllib.request import urlopen
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
@@ -13,6 +14,8 @@ from analyze_events import CONTACT, analyze
 STATIC = Path(__file__).resolve().parent / "static"
 FIXTURE = Path("challenges/engineer-004/fixtures/event_sample.jsonl")
 SAMPLE = STATIC.parents[2] / "upstream" / FIXTURE
+REVISION = "4b719e4501c8ff98fd3e641c46d3bffe34b9aaa5"
+SAMPLE_URL = f"https://raw.githubusercontent.com/ericosiu/beat-claude/{REVISION}/{FIXTURE.as_posix()}"
 DIGEST = "1aeb24b415009e89fcf8acb5a178410faf216dc17b16920d9849ecc8bbb24235"
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
@@ -43,14 +46,18 @@ def inspect_sample(raw):
 
 @lru_cache(maxsize=1)
 def load_sample():
-    return inspect_sample(SAMPLE.read_bytes())
+    try:
+        raw = SAMPLE.read_bytes()
+    except FileNotFoundError:
+        # Serverless deployments have no sibling checkout. Cache only verified data.
+        with urlopen(SAMPLE_URL, timeout=10) as response:
+            raw = response.read(65536)
+    return inspect_sample(raw)
 
 
 @app.get("/api/sample")
 def sample():
     try:
-        if hasattr(app.state, "sample"):
-            return app.state.sample
         return load_sample()
     except (OSError, ValueError) as exc:
         raise HTTPException(503, "Pinned sample missing or changed. See local setup.") from exc
