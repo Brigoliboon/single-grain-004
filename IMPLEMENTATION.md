@@ -18,14 +18,15 @@ A checked item records work with supporting evidence. Proposed services remain u
 - [ ] Review assumed payload size, SDK behavior, legacy costs and the proposed service targets with the owner (C-1, C-2, NFR-1–NFR-3).
 
 ## Interactive companion
-- [x] Exercise the pipeline simulator, traffic and database recovery model (FR-8).
-- [x] Connect the inspector to the unchanged analyzer and verify masked sample replay (FR-9).
+- [x] Exercise the redesigned pipeline simulator, traffic and database recovery model (FR-8).
+- [x] Connect the redesigned inspector to the unchanged analyzer via async `/api/sample` and verify masked sample replay (FR-9).
 
 ## M4 · Owner review
 - [ ] Prepare the written answer, evidence log, failure cases, human decisions and accurate AI disclosure (FR-7, C-3).
 - [ ] Reproduce the artifact from a clean copy, check page count and obtain owner approval (FR-5, FR-7, C-3).
 
 ## Progress log
+- 2026-12-26 · Implemented the approved FR-8/FR-9 static redesign: split CSS/HTML/JS, shared `model.mjs`, async `/api/sample` with loading/error UI, removed obsolete inspector JS and Chart.js vendor assets. All 16 tests passed locally. Browser checks covered recovery, replay and mobile navigation.
 - 2026-12-26 · Tested the interactive companion locally. Ten analyzer tests, three API tests and three model tests passed. No AWS benchmark or deployment.
 - 2026-12-25 · Local analyzer and report created. Saved test log records ten passing tests.
 - 2026-12-26 · Added project documentation and review gates. No infrastructure provisioned.

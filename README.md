@@ -16,7 +16,7 @@ python3 -m venv .venv
 
 Open [Pipeline lab](http://127.0.0.1:8764). Select **Run 5 min outage**, then **Restore database** to watch the queue drain. Open **Event inspector** to replay the synthetic sample. Stop the preview with Ctrl+C.
 
-The launcher uses the [sibling fixture](docs/LOCAL_DEV.md) when available. Otherwise it downloads the pinned public sample from GitHub into memory. Both paths verify its checksum. Chart.js and its license are bundled. Traffic, latency and cost are estimates. The Python findings come from the actual fixture.
+The launcher uses the [sibling fixture](docs/LOCAL_DEV.md) when available. Otherwise it downloads the pinned public sample from GitHub into memory. Both paths verify its checksum. The redesigned companion splits CSS, HTML and ES module JS in `simulator/static`, imports the capacity model from `model.mjs`, loads `/api/sample` asynchronously with a loading/error state and embeds the licensed Inter font and Lucide icons. Traffic, latency and cost are estimates. The Python findings come from the actual fixture.
 
 ## Reproduce the evidence
 

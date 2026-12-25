@@ -33,6 +33,13 @@ class Inspector(unittest.IsolatedAsyncioTestCase):
             self.assertEqual((await self.get("/api/sample")).status_code, 503)
 
     async def test_static_scope(self):
-        for path in ("/", "/static/app.mjs", "/static/vendor/chart.umd.min.js"):
+        for path in ("/", "/static/app.mjs", "/static/model.mjs", "/static/style.css"):
             self.assertEqual((await self.get(path)).status_code, 200)
-        self.assertEqual((await self.get("/results/report.json")).status_code, 404)
+        for path in ("/static/inspector.mjs", "/static/vendor/chart.umd.min.js",
+                     "/results/report.json"):
+            self.assertEqual((await self.get(path)).status_code, 404)
+        html = (await self.get("/")).text
+        self.assertIn('/static/style.css', html)
+        self.assertIn('/static/app.mjs', html)
+        self.assertNotIn('/api/sample', html)
+        self.assertNotIn('/static/vendor/', html)
